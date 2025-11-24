@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Soft Computing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Kelas CSS untuk menyembunyikan navigasi tab */
+        .nav-tabs-hidden {
+            display: none !important;
+        }
+        /* Style untuk tombol kembali di header */
+        .back-to-projects-container {
+            padding: 10px 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .back-to-projects-container a {
+            text-decoration: none;
+            color: white;
+            padding: 8px 15px;
+            border: 1px solid white;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+            font-size: 0.9em;
+        }
+        .back-to-projects-container a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="header-background">
+        <header>
+            <h1>Aplikasi Soft Computing</h1>
+        </header>
+        <div class="back-to-projects-container" id="back-button-container" style="display: none;">
+             <a href="/">← Kembali ke Daftar Proyek</a>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <div class="nav-tabs" id="main-nav-tabs">
+            <button class="tab-button active" data-tab="tugas1" id="tugas1-tab">Tugas 1</button>
+            <button class="tab-button" data-tab="tugas2" id="tugas2-tab">Tugas 2</button>
+            <button class="tab-button" data-tab="tugas3" id="tugas3-tab">Tugas 3</button>
+        </div>
+
+        <div id="tab-content-container">
+
+            <div class="main-content tab-pane active-content" data-tab-content="tugas1">
+                <h2 class="section-title">Tugas 1 — Pengantar Soft Computing</h2>
+                <p>Soft Computing adalah cabang kecerdasan buatan yang berfokus pada kemampuan sistem untuk menangani ketidakpastian, toleransi terhadap kesalahan, dan fleksibilitas dalam pengambilan keputusan. Berikut tiga algoritma utamanya:</p>
+
+                <div class="algoritma-buttons">
+                    <button onclick="loadMateri('fuzzy', this)" class="alg-button active-alg">Algoritma Fuzzy</button>
+                    <button onclick="loadMateri('jst', this)" class="alg-button">Jaringan Syaraf Tiruan</button>
+                    <button onclick="loadMateri('genetika', this)" class="alg-button">Algoritma Genetika</button>
+                </div>
+                
+                <hr class="alg-separator">
+
+                <main id="content-area">
+                    </main>
+            </div>
+            <div class="main-content tab-pane" data-tab-content="tugas2">
+                <h2 class="section-title">Tugas 2 — Algoritma Genetika (Knapsack 0/1)</h2>
+                
+                <div class="ga-interface">
+                    <div class="ga-parameters card">
+                        <h3>⚙️ Input Parameter Evolusi Knapsack</h3>
+                        <form id="ga-form">
+                            <div class="input-group">
+                                <label for="pop_size">Ukuran Populasi (Pop Size):</label>
+                                <input type="number" id="pop_size" name="pop_size" value="8" min="2" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="generations">Jumlah Generasi:</label>
+                                <input type="number" id="generations" name="generations" value="7" min="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="crossover_rate">Laju Crossover (0.0 - 1.0):</label>
+                                <input type="number" id="crossover_rate" name="crossover_rate" value="0.8" step="0.01" min="0" max="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="mutation_rate">Laju Mutasi (0.0 - 1.0):</label>
+                                <input type="number" id="mutation_rate" name="mutation_rate" value="0.1" step="0.01" min="0" max="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="random_seed">Random Seed:</label>
+                                <input type="number" id="random_seed" name="random_seed" value="43" required>
+                            </div>
+                            <button type="submit" id="run-ga-button">🔥 Jalankan Algoritma Genetika</button>
+                        </form>
+                    </div>
+
+                    <div class="ga-output-display">
+                        <div id="ga-results" class="card">
+                            <h3>📊 Hasil Eksperimen</h3>
+                            <p class="text-muted" id="initial-message">Masukkan parameter dan klik 'Jalankan' untuk melihat hasil output.</p>
+                            <div id="output-area"></div>
+                        </div>
+                        
+                        <h3 class="mt-4 code-title">Source Code Algoritma Genetika</h3>
+                        <div id="source-code-area">
+                            <pre class="code-block text-muted">Memuat kode sumber...</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content tab-pane" data-tab-content="tugas3">
+                <h2 class="section-title">Tugas 3 — Algoritma Genetika untuk TSP (Traveling Salesman Problem)</h2>
+                
+                <div class="ga-interface">
+                    <div class="ga-parameters card">
+                        <h3>⚙️ Input Parameter Evolusi TSP</h3>
+                        <form id="tsp-ga-form">
+                            <div class="input-group">
+                                <label for="tsp_pop_size">Ukuran Populasi (Pop Size):</label>
+                                <input type="number" id="tsp_pop_size" name="pop_size" value="100" min="2" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="tsp_generations">Jumlah Generasi:</label>
+                                <input type="number" id="tsp_generations" name="generations" value="500" min="1" required>
+                            </div>
+                           <div class="input-group">
+                                <label for="tsp_tournament_k">Ukuran Turnamen (K):</label>
+                                <input type="number" id="tsp_tournament_k" name="tournament_k" value="5" min="2" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="tsp_pc">Probabilitas Crossover (PC):</label>
+                                <input type="number" id="tsp_pc" name="pc" value="0.9" step="0.01" min="0" max="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="tsp_pm">Probabilitas Mutasi (PM):</label>
+                                <input type="number" id="tsp_pm" name="pm" value="0.2" step="0.01" min="0" max="1" required>
+                            </div>
+                           <div class="input-group">
+                                <label for="tsp_elite_size">Ukuran Elitism (Elite Size):</label>
+                                <input type="number" id="tsp_elite_size" name="elite_size" value="1" min="0" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="tsp_random_seed">Random Seed:</label>
+                                <input type="number" id="tsp_random_seed" name="random_seed" value="42" required>
+                            </div>
+                            <button type="submit" id="run-tsp-button">🔥 Jalankan TSP-GA</button>
+                        </form>
+                    </div>
+
+                    <div class="ga-output-display">
+                        <div id="tsp-ga-results" class="card">
+                            <h3>📊 Hasil Eksperimen TSP</h3>
+                            <p class="text-muted" id="tsp-initial-message">Masukkan parameter dan klik 'Jalankan' untuk menemukan rute terpendek.</p>
+                            <div id="tsp-output-area"></div>
+                        </div>
+                        
+                        <h3 class="mt-4 code-title">Source Code Algoritma Genetika TSP</h3>
+                        <div id="tsp-source-code-area">
+                            <pre class="code-block text-muted">Memuat kode sumber TSP...</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+
+    <footer>
+        <p>Aplikasi Berbasis Flask | Soft Computing Project - 2025</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Logika DOMContentLoaded digabungkan di sini
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialTab = urlParams.get('tab');
+            const navTabs = document.getElementById('main-nav-tabs');
+            const backButtonContainer = document.getElementById('back-button-container');
+            const targetButton = document.querySelector(`.tab-button[data-tab="${initialTab}"]`);
+            
+            // 1. Logika Pembuka Tab (Fungsionalitas)
+            if (initialTab && targetButton) {
+                 // Memastikan tab yang benar diklik untuk memuat konten dan mengaktifkan pane
+                targetButton.click(); 
+
+                // 2. Logika Penyembunyian Navigasi (Desain Proyek Tunggal)
+                navTabs.classList.add('nav-tabs-hidden'); 
+                backButtonContainer.style.display = 'block';
+            } else {
+                // Jika tidak ada parameter tab (akses langsung ke /app), muat Tugas 1 default
+                // Ini memastikan Tugas 1 default tetap bekerja jika /app diakses langsung
+                document.querySelector('.tab-button[data-tab="tugas1"]').click();
+            }
+        });
+    </script>
+</body>
+</html>

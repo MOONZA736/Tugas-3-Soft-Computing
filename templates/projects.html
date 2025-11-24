@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xierra | Soft Computing Projects</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Khusus untuk Projects Page */
+        body { 
+            background-color: #f4f7f9; 
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        } 
+        .header-background { 
+            background-color: #004d99; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        } 
+        header h1 { 
+            color: white;
+            font-weight: 700;
+        }
+        .subheader {
+            text-align: center;
+            color: #004d99;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            padding: 20px 0 50px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header-icon {
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .card-header-icon::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Warna spesifik untuk setiap kartu */
+        .card-tugas1 { background-color: #4CAF50; } 
+        .card-tugas2 { background-color: #FF9800; } 
+        .card-tugas3 { background-color: #2196F3; } 
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+        .card-body h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #004d99;
+            margin-bottom: 10px;
+        }
+        .card-body p {
+            color: #666;
+            margin-bottom: 0;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-background">
+        <header>
+            <h1>Implementasi Algoritma Soft Computing</h1>
+        </header>
+    </div>
+
+    <div class="content-box">
+        <h2 class="subheader">Pilih Proyek yang Ingin Dieksplorasi</h2>
+        <div class="project-grid">
+
+            <a href="{{ url_for('index') }}?tab=tugas1" class="project-card">
+                <div class="card-header-icon card-tugas1">
+                   <p>Project 1: Pengantar Dasar</p>
+                </div>
+                <div class="card-body">
+                    <h3>Fuzzy Logic, JST & GA</h3>
+                    <p>Materi dasar, definisi, dan perbandingan antara tiga pilar utama Soft Computing.</p>
+                </div>
+            </a>
+
+            <a href="{{ url_for('index') }}?tab=tugas2" class="project-card">
+                <div class="card-header-icon card-tugas2">
+                    <p>Project 2: Knapsack Problem</p>
+                </div>
+                <div class="card-body">
+                    <h3>Algoritma Genetika (Knapsack 0/1)</h3>
+                    <p>Mencari kombinasi item dengan nilai maksimum menggunakan optimasi Algoritma Genetika.</p>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('index') }}?tab=tugas3" class="project-card">
+                <div class="card-header-icon card-tugas3">
+                    <p>Project 3: Traveling Salesman Problem</p>
+                </div>
+                <div class="card-body">
+                    <h3>Algoritma Genetika (TSP)</h3>
+                    <p>Menemukan rute terpendek antar kota dengan operator genetik khusus untuk masalah urutan.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>Aplikasi Berbasis Flask | Soft Computing Project - 2025</p>
+    </footer>
+</body>
+</html>
